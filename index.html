@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Educational Background & Achievement</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#93a0b4;--accent:#6ee7b7;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071226 0%,#071427 60%);color:#e6eef6;margin:0;padding:32px}
+    .container{max-width:1000px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+    h1{font-size:20px;margin:0;letter-spacing:0.2px}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr} .sidebar{order:-1}}
+
+    /* Education timeline */
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .timeline{position:relative;padding-left:18px}
+    .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(#2b6cb0,#6ee7b7)}
+    .item{position:relative;padding:14px 14px 14px 26px;margin-bottom:12px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+    .item .meta{display:flex;align-items:center;justify-content:space-between}
+    .school{font-weight:600}
+    .period{font-size:12px;color:var(--muted)}
+    .degree{color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* Sidebar */
+    .sidebar .card + .card{margin-top:16px}
+    .ach-list{display:flex;flex-direction:column;gap:10px}
+    .ach{padding:10px;border-radius:8px;background:var(--glass);display:flex;align-items:center;gap:12px}
+    .badge{min-width:40px;height:40px;border-radius:8px;background:linear-gradient(90deg,#2dd4bf,#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#06253b}
+    .ach .title{font-weight:600}
+    .ach .desc{font-size:13px;color:var(--muted)}
+
+    /* controls */
+    .controls{display:flex;gap:8px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--accent);cursor:pointer}
+    .btn.ghost{color:var(--muted)}
+
+    /* search */
+    .search{display:flex;gap:8px}
+    input.searchbox{flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    /* small details */
+    .muted{color:var(--muted);font-size:13px}
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* animations */
+    .fade{transition:all .28s ease}
+    .hidden{opacity:0;transform:translateY(6px);pointer-events:none;height:0;overflow:hidden}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Educational Background & Achievement</h1>
+        <p class="lead">A neat, printable section you can add to your portfolio or resume page.</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="printBtn">Print / Save PDF</button>
+        <button class="btn ghost" id="toggleDetails">Toggle details</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main>
+        <section class="card">
+          <h2 style="margin:0 0 10px">Education</h2>
+          <div class="timeline" id="educationTimeline">
+            <!-- Timeline items (sample) -->
+            <div class="item fade" data-level="college">
+              <div class="meta">
+                <div class="school">BSc Computer Science (Data Analytics) — University of XYZ</div>
+                <div class="period">2024 — Present</div>
+              </div>
+              <div class="degree">Semester II (Current). Focus: Programming in C++, Data Analytics, Combinatorics.</div>
+              <div class="muted details">Relevant coursework: Programming in C++, Data Structures, Statistics, Database Systems.</div>
+            </div>
+
+            <div class="item fade" data-level="senior-secondary">
+              <div class="meta">
+                <div class="school">Higher Secondary (Science) — ABC Higher Secondary School</div>
+                <div class="period">2022 — 2024</div>
+              </div>
+              <div class="degree">Specialization: Computer Science & Mathematics.</div>
+              <div class="muted details">Activities: Coding club, Physics society.</div>
+            </div>
+
+            <div class="item fade" data-level="secondary">
+              <div class="meta">
+                <div class="school">Secondary School Certificate — XYZ School</div>
+                <div class="period">Up to 2022</div>
+              </div>
+              <div class="degree">Strong foundation in maths and science.</div>
+              <div class="muted details">Awards: Top scorer in mathematics (2021).</div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2 style="margin:0 0 10px">Certifications & Courses</h2>
+          <ul style="margin:0;padding-left:18px;color:var(--muted)">
+            <li>Intro to Java — Online Course (Completed)</li>
+            <li>IoT Smart Dustbin Project (Project-based learning)</li>
+            <li>Beginner Python & C++ — Self study</li>
+          </ul>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <h2 style="margin:0 0 10px">Projects (select)</h2>
+          <div style="display:grid;gap:10px">
+            <div class="item fade" style="padding:12px">
+              <div class="meta"><div class="school">HostelHub — Smart Hostel Complaint & Room System</div><div class="period">Node.js, Express, MongoDB</div></div>
+              <div class="muted details">Role: Full-stack developer (frontend + backend). Features: Anonymous complaints, admin dashboard.</div>
+            </div>
+
+            <div class="item fade" style="padding:12px">
+              <div class="meta"><div class="school">IoT Smart Dustbin</div><div class="period">NodeMCU, Ultrasonic sensor, IFTTT</div></div>
+              <div class="muted details">Role: Embedded developer & data logger (alerts when full, email notifications).</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h3 style="margin:0 0 12px">Achievements</h3>
+          <div class="ach-list" id="achList">
+            <div class="ach fade" data-type="award">
+              <div class="badge">1</div>
+              <div>
+                <div class="title">Top Mathematics Scorer</div>
+                <div class="desc">State level exam — 2021</div>
+              </div>
+            </div>
+
+            <div class="ach fade" data-type="project">
+              <div class="badge">2</div>
+              <div>
+                <div class="title">Smart Dustbin IoT</div>
+                <div class="desc">Built prototype and demo (2025)</div>
+              </div>
+            </div>
+
+            <div class="ach fade" data-type="internship">
+              <div class="badge">3</div>
+              <div>
+                <div class="title">Tata micro — Internship (applied)</div>
+                <div class="desc">Interview stage / ongoing learning</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <input id="filter" class="searchbox" placeholder="Filter achievements (e.g., project, award)" />
+            <button class="btn" id="clearFilter">Clear</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px">Contact / Quick Links</h3>
+          <p class="muted">Add your email, LinkedIn, GitHub links here for a portfolio.</p>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn" id="downloadResume">Download Resume</button>
+            <button class="btn ghost" id="copyMD">Copy Markdown</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>Tip: Click "Toggle details" to hide/show extra lines for printing.</footer>
+  </div>
+
+  <script>
+    // Toggle details (simple show/hide)
+    const toggle = document.getElementById('toggleDetails');
+    toggle.addEventListener('click', ()=>{
+      document.querySelectorAll('.details').forEach(d=>d.classList.toggle('hidden'));
+    });
+
+    // Print / Save
+    document.getElementById('printBtn').addEventListener('click', ()=>{
+      // hide controls for printing
+      const controls = document.querySelector('header .controls'); controls.style.visibility='hidden';
+      window.print();
+      controls.style.visibility='visible';
+    });
+
+    // Filter achievements
+    const filter = document.getElementById('filter');
+    filter.addEventListener('input', e=>{
+      const v = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#achList .ach').forEach(a=>{
+        const text = (a.innerText||'').toLowerCase();
+        a.style.display = v && !text.includes(v) ? 'none' : 'flex';
+      })
+    });
+    document.getElementById('clearFilter').addEventListener('click', ()=>{filter.value=''; filter.dispatchEvent(new Event('input'))});
+
+    // Download a simple resume (generated from page content)
+    document.getElementById('downloadResume').addEventListener('click', ()=>{
+      const name = 'resume.txt';
+      const lines = [];
+      lines.push('Educational Background & Achievement\n');
+      document.querySelectorAll('#educationTimeline .item').forEach(it=>{
+        const school = it.querySelector('.school')?.innerText || '';
+        const period = it.querySelector('.period')?.innerText || '';
+        const degree = it.querySelector('.degree')?.innerText || '';
+        lines.push(school + ' | ' + period + '\n' + degree + '\n');
+      });
+      lines.push('\nAchievements:\n');
+      document.querySelectorAll('#achList .ach').forEach(a=>{
+        lines.push(a.querySelector('.title')?.innerText + ' - ' + a.querySelector('.desc')?.innerText + '\n');
+      });
+      const blob = new Blob([lines.join('\n')], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // Copy markdown summary
+    document.getElementById('copyMD').addEventListener('click', async ()=>{
+      let md = '# Educational Background & Achievement\n\n';
+      document.querySelectorAll('#educationTimeline .item').forEach(it=>{
+        const school = it.querySelector('.school')?.innerText || '';
+        const period = it.querySelector('.period')?.innerText || '';
+        const degree = it.querySelector('.degree')?.innerText || '';
+        md += `## ${school} (${period})\n${degree}\n\n`;
+      });
+      md += '## Achievements\n';
+      document.querySelectorAll('#achList .ach').forEach(a=>{
+        md += `- **${a.querySelector('.title')?.innerText}** — ${a.querySelector('.desc')?.innerText}\n`;
+      });
+      try{ await navigator.clipboard.writeText(md); alert('Markdown copied to clipboard'); }
+      catch(e){ prompt('Copy markdown below:', md); }
+    });
+
+    // initial: hide details for print-optimized view
+    document.querySelectorAll('.details').forEach(d=>d.classList.remove('hidden'));
+  </script>
+</body>
+</html>
